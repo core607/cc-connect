@@ -755,3 +755,10 @@ const (
 type PreviewStatusUpdater interface {
 	SetPreviewStatus(previewHandle any, status CardStatus)
 }
+
+// SendNower (local patch 2026-12-10) delivers an ordinary user message into a
+// turn that is already running instead of queueing it until the turn ends.
+// It must return an error when it cannot do that; the engine then queues.
+type SendNower interface {
+	SendNow(prompt string, messageID string, images []ImageAttachment, files []FileAttachment) error
+}
