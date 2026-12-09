@@ -3321,6 +3321,9 @@ func (e *Engine) handleMessage(p Platform, msg *Message) {
 		return
 	}
 
+	// Local patch: prepend a one-shot primer left by cc-use after /use.
+	e.applySwitchPrimer(msg)
+
 	session := sessions.GetOrCreateActive(msg.SessionKey)
 	chatID := msg.ChatID
 	if chatID == "" {
